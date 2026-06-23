@@ -1,192 +1,214 @@
-# 🚗 ANPR-SmartVehicleVerification
+# ANPR-SmartVehicleVerification
 
-An AI-powered Automatic Number Plate Recognition (ANPR) and Smart Vehicle Verification System built using YOLOv8, PaddleOCR, ByteTrack, RTO Intelligence, Watchlist Monitoring, Evidence Collection, Analytics Dashboard, Vehicle Search, and Interactive Reporting.
+ANPR-SmartVehicleVerification is an AI-powered Automatic Number Plate Recognition (ANPR) and Smart Vehicle Verification System built using YOLOv8, PaddleOCR, ByteTrack, OpenCV, and Plotly.
 
-This system automatically detects vehicle number plates from images and live webcam streams, extracts text using OCR, corrects OCR mistakes using an intelligent correction engine, validates vehicle registration details using an RTO database, tracks vehicles across frames, maintains evidence records, supports watchlist vehicles, generates professional reports, and provides analytics dashboards for law enforcement, security checkpoints, smart parking, toll gates, and vehicle monitoring systems.
-
----
-
-# ✨ Features
-
-## 🚘 Automatic Number Plate Detection
-
-- YOLOv8-based vehicle number plate detection
-- Supports images and live webcam feeds
-- Multiple vehicle detection in a single frame
-- High-speed real-time processing
+The system can detect vehicle number plates from images and live webcam streams, extract text using OCR, intelligently correct OCR mistakes, validate vehicle information using an RTO database, track vehicles in real time, maintain evidence records, monitor watchlisted vehicles, generate reports, and provide analytics dashboards.
 
 ---
 
-## 🔍 OCR-Based Number Plate Reading
+# Overview
 
-- PaddleOCR integration
-- Automatic text extraction from detected plates
-- Supports Indian vehicle registration formats
-- Confidence scoring for OCR predictions
+This project combines Computer Vision, OCR, Vehicle Tracking, Data Analytics, and Reporting into a single system.
+
+Main capabilities:
+
+- Vehicle Number Plate Detection
+- OCR-Based Plate Recognition
+- OCR Error Correction
+- Vehicle Verification using RTO Database
+- Multi-Vehicle Tracking using ByteTrack
+- Evidence Collection System
+- Watchlist Monitoring
+- Vehicle Search System
+- Vehicle History Reports
+- Analytics Dashboard
+- OpenStreetMap Integration
+- Real-Time Webcam Monitoring
 
 ---
 
-## 🗺️ RTO Intelligence System
+# Features
 
-Extracts:
+## Number Plate Detection
+
+The system uses YOLOv8 to detect vehicle number plates.
+
+Features:
+
+- Single vehicle detection
+- Multiple vehicle detection
+- Real-time webcam detection
+- Image-based detection
+- High-speed inference
+
+---
+
+## OCR Recognition
+
+The detected number plate is processed using PaddleOCR.
+
+Features:
+
+- OCR confidence score
+- Automatic text extraction
+- Supports Indian vehicle registration plates
+- Multi-line text handling
+
+---
+
+---
+
+## Vehicle Verification
+
+The system validates detected vehicle numbers using the RTO database.
+
+Extracted Information:
 
 - State Name
 - State Code
-- District
+- RTO Code
 - RTO Office
+- District
 - Registration Series
 - Registration Number
 - Latitude
 - Longitude
-- Map Location
+- Map URL
 
 Example:
 
-TN59BE0939
-
-↓
-
-State: Tamil Nadu
-District: Madurai
-RTO: Melur
+```text
+Plate Number : TN59BE0939
+State        : Tamil Nadu
+District     : Madurai
+RTO Office   : Melur
+```
 
 ---
 
-## 🎯 Multi-Vehicle Tracking
+## Multi-Vehicle Tracking
 
-Powered by ByteTrack.
+ByteTrack is used to track vehicles.
 
-Capabilities:
+Features:
 
-- Track multiple vehicles simultaneously
-- Assign unique Track IDs
-- Maintain identity across frames
-- Avoid duplicate logging
-- Prevent repeated OCR processing
+- Unique Track ID generation
+- Vehicle identity persistence
+- Multiple vehicle support
+- Duplicate OCR reduction
+- Duplicate logging prevention
 
 Example:
 
-Vehicle 1 → Track ID 5
-Vehicle 2 → Track ID 8
-Vehicle 3 → Track ID 12
+```text
+Vehicle A -> Track ID 5
+Vehicle B -> Track ID 8
+Vehicle C -> Track ID 12
+```
 
 ---
 
-## 📷 Evidence Collection System
+## Evidence Collection System
 
-Automatically stores evidence for detected vehicles.
+The system automatically stores evidence for detected vehicles.
 
-Evidence includes:
+Stored Information:
 
-- Detection image
+- Vehicle image
 - Timestamp
 - Confidence score
 - Vehicle details
 - Watchlist status
 
-Structure:
+Example Structure:
 
+```text
 evidence/
 └── TN59BE0939/
-├── metadata.json
-├── 20260623_102301_89.jpg
-└── WATCHLIST_20260623_102501_92.jpg
+    ├── metadata.json
+    ├── 20260623_102301_89.jpg
+    └── WATCHLIST_20260623_102501_92.jpg
+```
 
 ---
 
-## 🚨 Watchlist Monitoring System
+## Watchlist Monitoring
 
-Add suspicious vehicles to a watchlist.
+The system can monitor suspicious vehicles.
 
-Capabilities:
+Features:
 
 - Add vehicle
 - Remove vehicle
 - Search vehicle
 - View watchlist
+- Automatic watchlist detection
 
 Example:
 
+```json
 {
-  "TN59BE0939": {
-    "reason": "Stolen Vehicle",
-    "added_on": "23-06-2026 12:00:00"
-  }
+    "TN59BE0939": {
+        "reason": "Stolen Vehicle",
+        "added_on": "23-06-2026 12:00:00"
+    }
 }
+```
 
 When detected:
 
-🚨 WATCHLIST VEHICLE DETECTED
-
-Special evidence images are created automatically.
+```text
+WATCHLIST VEHICLE DETECTED
+TN59BE0939
+```
 
 ---
 
-## 📄 Smart Vehicle Report Generation
+## Vehicle Search System
 
-Generates professional HTML reports containing:
+Search previously detected vehicles.
+
+Displays:
 
 - Vehicle Number
 - State
 - District
 - RTO Office
-- Series
-- Registration Number
-- Confidence Score
-- Watchlist Status
-- Detection Image
-- Map Location
-- Timestamp
-
----
-
-## 📜 Vehicle History Reports
-
-Generate complete history reports for any detected vehicle.
-
-Includes:
-
+- Detection Count
+- Highest Confidence
 - First Seen
 - Last Seen
-- Total Detections
-- Highest Confidence
 - Watchlist Status
-- Detection Timeline
-- Evidence Gallery
-- Vehicle Location Map
 
 ---
 
-## 🔎 Vehicle Search System
+## Vehicle History Reports
 
-Search any vehicle from stored detections.
+Generate detailed HTML history reports.
 
-Displays:
+Report includes:
 
 - Vehicle Information
-- State
-- District
-- RTO
-- Detection Count
-- Confidence Score
-- First Seen
-- Last Seen
+- Detection Timeline
+- Evidence Gallery
+- Vehicle Statistics
+- Location Map
 - Watchlist Status
 
 ---
 
-## 📊 Analytics Dashboard
+## Analytics Dashboard
 
 Interactive dashboard built using Plotly.
 
-Includes:
+Dashboard includes:
 
-### Detection Statistics
+### Statistics
 
 - Total Detections
 - Unique Vehicles
 - Average Confidence
-- Most Detected Vehicle
+- Most Frequently Detected Vehicle
 
 ### Charts
 
@@ -195,7 +217,7 @@ Includes:
 - Confidence Trend
 - Detection Timeline
 
-### Analytics Tables
+### Tables
 
 - Top Vehicles
 - Top States
@@ -203,35 +225,21 @@ Includes:
 
 ---
 
-## 🎨 HUD Visualization
+## OpenStreetMap Integration
 
-Advanced overlay visualization showing:
-
-- Plate Number
-- Confidence
-- State
-- District
-- Track ID
-- Watchlist Alert
-
-Rendered directly on image or webcam stream.
-
----
-
-## 🗺️ OpenStreetMap Integration
-
-Automatically opens vehicle location.
+Automatically opens map locations for verified vehicles.
 
 Features:
 
-- Interactive Maps
-- Latitude / Longitude Support
-- RTO Location Visualization
+- Latitude/Longitude support
+- Interactive maps
+- Vehicle location visualization
 
 ---
 
-# 🏗️ Project Structure
+# Project Structure
 
+```text
 ANPR-SmartVehicleVerification/
 │
 ├── data/
@@ -252,200 +260,185 @@ ANPR-SmartVehicleVerification/
 │
 ├── utils/
 │   ├── plate_reader.py
+│   ├── plate_parser.py
 │   ├── ocr_intelligence.py
 │   ├── evidence_manager.py
 │   ├── map_viewer.py
 │   └── ...
 │
-├── webcam_detect.py
 ├── upload_detect.py
+├── webcam_detect.py
 ├── search_vehicle.py
 ├── vehicle_history.py
 ├── dashboard_generator.py
 ├── watchlist_manager.py
 │
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
+```
 
 ---
 
-# ⚙️ Installation
+# Installation
 
 ## Clone Repository
 
-```
-
+```bash
 git clone https://github.com/Sabithulla-16/ANPR-SmartVehicleVerification.git
 
 cd ANPR-SmartVehicleVerification
-
 ```
 
 ---
 
 ## Create Virtual Environment
 
-```
+### Windows
 
+```bash
 python -m venv venv
 
-```
-
-Windows:
-
-```
-
 venv\Scripts\activate
-
 ```
 
-Linux/Mac:
+### Linux / macOS
 
-```
+```bash
+python3 -m venv venv
 
 source venv/bin/activate
-
 ```
 
 ---
 
 ## Install Dependencies
 
-```
-
+```bash
 pip install -r requirements.txt
-
 ```
 
 ---
 
-# 🚀 Usage
+# Usage
 
-## 1. Detect Vehicle From Image
+## Detect Vehicle From Image
 
-```
-
+```bash
 python upload_detect.py
-
 ```
 
-```
+Example:
 
+```text
 Enter image path:
-
-images/test.jpg
-
+images/car.jpg
 ```
 
 Outputs:
 
-- Detection Image
-- Vehicle Report
 - Vehicle Information
+- Annotated Image
+- Verification Report
 - Map Location
 
 ---
 
-## 2. Live Webcam Detection
+## Real-Time Webcam Detection
 
-```
-
+```bash
 python webcam_detect.py
-
 ```
 
-Features:
+Capabilities:
 
-- Real-time ANPR
-- Multi-Vehicle Tracking
-- Watchlist Detection
-- Evidence Collection
-- CSV Logging
+- Real-time detection
+- Multi-vehicle tracking
+- Watchlist monitoring
+- Evidence collection
+- CSV logging
 
 ---
 
-## 3. Manage Watchlist
+## Manage Watchlist
 
-```
-
+```bash
 python watchlist_manager.py
-
 ```
 
 Options:
 
+```text
 1. View Watchlist
 2. Add Vehicle
 3. Remove Vehicle
 4. Search Vehicle
 5. Exit
+```
 
 ---
 
-## 4. Search Vehicle
+## Search Vehicle
 
-```
-
+```bash
 python search_vehicle.py
-
 ```
 
-```
+Example:
 
-Enter:
-
+```text
+Enter Vehicle Number:
 TN59BE0939
-
 ```
-
-Displays complete vehicle history.
 
 ---
 
-## 5. Generate Vehicle History Report
+## Generate Vehicle History Report
 
-```
-
+```bash
 python vehicle_history.py
-
 ```
 
-Outputs:
+Output:
 
+```text
 reports/history_TN59BE0939.html
+```
 
 ---
 
-## 6. Analytics Dashboard
+## Generate Analytics Dashboard
 
-```
-
+```bash
 python dashboard_generator.py
-
 ```
 
-Outputs:
+Output:
 
+```text
 dashboard/dashboard.html
+```
 
 ---
 
-# 🧠 Technologies Used
+# Technologies Used
 
-- Python
-- YOLOv8
-- PaddleOCR
-- ByteTrack
-- OpenCV
-- Pandas
-- Plotly
-- RapidFuzz
-- NumPy
-- OpenStreetMap
+```text
+Python
+YOLOv8
+PaddleOCR
+ByteTrack
+OpenCV
+Pandas
+Plotly
+RapidFuzz
+NumPy
+OpenStreetMap
+```
 
 ---
 
-# 🎯 Real World Applications
+# Applications
 
 - Traffic Monitoring
 - Smart Parking Systems
@@ -460,49 +453,59 @@ dashboard/dashboard.html
 
 ---
 
-# 🔮 Future Enhancements
+# Future Enhancements
 
 - FastAPI Backend
-- Web Dashboard
 - REST API Support
 - Multi-Camera Support
-- Face Recognition Integration
-- Vehicle Color Detection
 - Vehicle Type Classification
-- Cloud Deployment
-- GPS Integration
+- Vehicle Color Detection
 - Mobile Application
-- Automatic Alert System
-- Telegram Notifications
+- Cloud Deployment
+- Telegram Alerts
 - Email Notifications
 - Centralized Database
+- GPS Integration
 
 ---
 
-# 👨‍💻 Author
+# Author
 
 Sabithulla
 
 Electronics and Communication Engineering Student
 
-AI • Computer Vision • Embedded Systems • IoT • Agentic AI
+Areas of Interest:
 
-GitHub: https://github.com/Sabithulla-16
+- Artificial Intelligence
+- Computer Vision
+- Embedded Systems
+- IoT
+- Agentic AI
+
+GitHub:
+
+```text
+https://github.com/Sabithulla-16
+```
 
 ---
 
-# ⭐ Support
+# License
+
+This project is intended for educational, research, and demonstration purposes.
+
+---
+
+# Support
 
 If you found this project useful:
 
-⭐ Star the repository
-
-🍴 Fork the repository
-
-🚀 Contribute improvements
-
-📢 Share with others
+- Star the repository
+- Fork the repository
+- Share it with others
+- Contribute improvements
 
 ---
 
-ANPR Smart Vehicle Verification System — AI-Powered Vehicle Detection, Recognition, Verification, Tracking, Reporting, Analytics, and Watchlist Monitoring Platform.
+ANPR-SmartVehicleVerification is an end-to-end AI-powered platform for vehicle detection, number plate recognition, vehicle verification, tracking, watchlist monitoring, evidence collection, reporting, and analytics.
