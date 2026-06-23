@@ -27,6 +27,151 @@ Main capabilities:
 
 ---
 
+# System Architecture
+
+The Smart Vehicle Verification System follows a modular pipeline architecture that performs vehicle identification, verification, tracking, monitoring, and reporting in real time.
+
+```text
+                  ┌─────────────────────┐
+                  │   Image / Webcam    │
+                  │      Input Feed     │
+                  └──────────┬──────────┘
+                             │
+                             ▼
+                  ┌─────────────────────┐
+                  │YOLOv8 Plate Detector│
+                  │Detect Number Plates │
+                  └──────────┬──────────┘
+                             │
+                             ▼
+                  ┌─────────────────────┐
+                  │ Plate Crop Generator│
+                  │ Extract Plate Region│
+                  └──────────┬──────────┘
+                             │
+                             ▼
+                  ┌─────────────────────┐
+                  │      PaddleOCR      │
+                  │ Read Plate Text     │
+                  └──────────┬──────────┘
+                             │
+                             ▼
+                  ┌─────────────────────┐
+                  │    Plate Parser     │
+                  │ Format Validation   │
+                  └──────────┬──────────┘
+                             │
+                             ▼
+                  ┌─────────────────────┐
+                  │   RTO Database      │
+                  │ Vehicle Verification│
+                  └──────────┬──────────┘
+                             │
+                 ┌───────────┼───────────┐
+                 │           │           │
+                 ▼           ▼           ▼
+
+       ┌─────────────┐ ┌─────────────┐ ┌─────────────┐
+       │ Watchlist   │ │ Evidence    │ │ ByteTrack   │
+       │ Monitoring  │ │ Collection  │ │ Tracking    │
+       └──────┬──────┘ └──────┬──────┘ └──────┬──────┘
+              │               │               │
+              └───────┬───────┴───────┬───────┘
+                      │               │
+                      ▼               ▼
+
+            ┌─────────────────────┐
+            │ Detection Database  │
+            │  CSV Log Storage    │
+            └──────────┬──────────┘
+                       │
+          ┌────────────┼────────────┐
+          │            │            │
+          ▼            ▼            ▼
+
+ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐
+ │ Search      │ │ Reports     │ │ Dashboard   │
+ │ Vehicle     │ │ Generation  │ │ Analytics   │
+ └─────────────┘ └─────────────┘ └─────────────┘
+```
+
+## Workflow
+
+### 1. Input Acquisition
+
+The system accepts input from:
+
+- Uploaded Images
+- Live Webcam Streams
+
+### 2. Number Plate Detection
+
+YOLOv8 detects vehicle number plates and extracts their bounding box coordinates.
+
+### 3. OCR Recognition
+
+PaddleOCR reads the detected plate region and extracts the vehicle registration number.
+
+### 4. Vehicle Verification
+
+The detected plate is validated using the RTO database.
+
+The system extracts:
+
+- State
+- District
+- RTO Office
+- Registration Series
+- Registration Number
+- Geographic Coordinates
+
+### 5. Vehicle Tracking
+
+ByteTrack assigns unique Track IDs and maintains vehicle identity across multiple frames.
+
+### 6. Watchlist Monitoring
+
+Detected vehicles are checked against the watchlist database.
+
+If a match is found:
+
+```text
+WATCHLIST VEHICLE DETECTED
+```
+
+is triggered.
+
+### 7. Evidence Collection
+
+The system automatically stores:
+
+- Detection Images
+- Confidence Scores
+- Metadata
+- Detection Timestamps
+
+### 8. Data Logging
+
+All detections are stored in:
+
+```text
+data/detections.csv
+```
+
+for future analysis and reporting.
+
+### 9. Output Generation
+
+The processed information is used to generate:
+
+- Vehicle Reports
+- Vehicle History Reports
+- Analytics Dashboards
+- Evidence Galleries
+- Vehicle Search Results
+
+---
+
 # Features
 
 ## Number Plate Detection
